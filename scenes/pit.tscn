@@ -1,35 +1,652 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/follow.gd" id="1_follow"]
+[ext_resource type="Script" path="res://scripts/crew.gd" id="c1"]
+[ext_resource type="Script" path="res://scripts/veil.gd" id="v1"]
+[ext_resource type="Theme" path="res://ui/hub_theme.tres" id="t1"]
+[ext_resource type="AudioStream" path="res://assets/obsydianx_interface_sfx/confirm_style_2_001.ogg" id="a1"]
+[ext_resource type="AudioStream" path="res://assets/obsydianx_interface_sfx/back_style_1_001.ogg" id="a2"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/magic1.ogg" id="a3"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/hit1.ogg" id="a4"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_space_base/terrain_low.gltf" id="m1"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_space_base/landingpad_large.gltf" id="m2"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_space_base/basemodule_A.gltf" id="m3"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_space_base/basemodule_E.gltf" id="m4"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_space_base/structure_tall.gltf" id="m5"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_space_base/solarpanel.gltf" id="m6"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_space_base/windturbine_tall.gltf" id="m7"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_space_base/rocks_A.gltf" id="m8"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_space_base/rocks_B.gltf" id="m9"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_space_base/cargo_A_stacked.gltf" id="m10"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_space_base/lights.gltf" id="m11"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_space_base/lander_A.gltf" id="m12"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Sky1"]
+sky_top_color = Color(0.16, 0.11, 0.3, 1)
+sky_horizon_color = Color(0.62, 0.42, 0.62, 1)
+ground_bottom_color = Color(0.12, 0.09, 0.18, 1)
+ground_horizon_color = Color(0.62, 0.42, 0.62, 1)
+sun_angle_max = 20.0
+
+[sub_resource type="Sky" id="Sky2"]
+sky_material = SubResource("Sky1")
 
 [sub_resource type="Environment" id="R1"]
-background_mode = 1
-ambient_light_source = 2
-ambient_light_energy = 0.55
-ambient_light_color = Color(0.62, 0.66, 0.72, 1)
+background_mode = 2
+sky = SubResource("Sky2")
+ambient_light_source = 3
+ambient_light_color = Color(0.7, 0.66, 0.8, 1)
+ambient_light_sky_contribution = 0.6
+ambient_light_energy = 0.9
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.05
+fog_enabled = true
+fog_light_color = Color(0.45, 0.33, 0.55, 1)
+fog_density = 0.012
+fog_sky_affect = 0.2
 
-[sub_resource type="BoxMesh" id="R2"]
-size = Vector3(10, 0.2, 10)
 [sub_resource type="BoxShape3D" id="R3"]
 size = Vector3(10, 0.2, 10)
-[sub_resource type="BoxMesh" id="R4"]
-size = Vector3(1, 1, 1)
+
+[sub_resource type="CylinderMesh" id="R4"]
+top_radius = 0.5
+bottom_radius = 0.5
+height = 0.03
+
+[sub_resource type="StandardMaterial3D" id="R6"]
+transparency = 1
+albedo_color = Color(0.678, 0.255, 0.871, 0.55)
+emission_enabled = true
+emission = Color(0.678, 0.255, 0.871, 1)
+emission_energy_multiplier = 1.5
 
 [node name="Follow" type="Node3D"]
 script = ExtResource("1_follow")
+
 [node name="SunLamp" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-48, 32, 0)
+rotation_degrees = Vector3(-52, 38, 0)
+light_color = Color(1, 0.93, 0.85, 1)
+light_energy = 1.2
+shadow_enabled = true
+directional_shadow_max_distance = 40.0
+
 [node name="SkyFill" type="WorldEnvironment" parent="."]
 environment = SubResource("R1")
+
 [node name="RigEye" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 8)
+transform = Transform3D(1, 0, 0, 0, 0.743, 0.669, 0, -0.669, 0.743, 0, 6.8, 7.4)
+fov = 55.0
 current = true
+
 [node name="Deck" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-[node name="DeckMesh" type="MeshInstance3D" parent="Deck"]
-mesh = SubResource("R2")
+
 [node name="DeckHit" type="CollisionShape3D" parent="Deck"]
 shape = SubResource("R3")
+
+[node name="Ground" type="Node3D" parent="."]
+
+[node name="Tile0" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -10, 0, -10)
+
+[node name="Tile1" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -10, 0, -8)
+
+[node name="Tile2" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -10, 0, -6)
+
+[node name="Tile3" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -10, 0, -4)
+
+[node name="Tile4" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -10, 0, -2)
+
+[node name="Tile5" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+
+[node name="Tile6" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -10, 0, 2)
+
+[node name="Tile7" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -10, 0, 4)
+
+[node name="Tile8" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -10, 0, 6)
+
+[node name="Tile9" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -10, 0, 8)
+
+[node name="Tile10" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -10, 0, 10)
+
+[node name="Tile11" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -8, 0, -10)
+
+[node name="Tile12" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -8, 0, -8)
+
+[node name="Tile13" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -8, 0, -6)
+
+[node name="Tile14" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -8, 0, -4)
+
+[node name="Tile15" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -8, 0, -2)
+
+[node name="Tile16" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
+
+[node name="Tile17" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -8, 0, 2)
+
+[node name="Tile18" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -8, 0, 4)
+
+[node name="Tile19" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -8, 0, 6)
+
+[node name="Tile20" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -8, 0, 8)
+
+[node name="Tile21" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -8, 0, 10)
+
+[node name="Tile22" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -6, 0, -10)
+
+[node name="Tile23" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -6, 0, -8)
+
+[node name="Tile24" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -6, 0, -6)
+
+[node name="Tile25" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -6, 0, -4)
+
+[node name="Tile26" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -6, 0, -2)
+
+[node name="Tile27" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+
+[node name="Tile28" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -6, 0, 2)
+
+[node name="Tile29" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -6, 0, 4)
+
+[node name="Tile30" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -6, 0, 6)
+
+[node name="Tile31" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -6, 0, 8)
+
+[node name="Tile32" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -6, 0, 10)
+
+[node name="Tile33" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -4, 0, -10)
+
+[node name="Tile34" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -4, 0, -8)
+
+[node name="Tile35" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -4, 0, -6)
+
+[node name="Tile36" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
+
+[node name="Tile37" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -4, 0, -2)
+
+[node name="Tile38" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="Tile39" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -4, 0, 2)
+
+[node name="Tile40" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -4, 0, 4)
+
+[node name="Tile41" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -4, 0, 6)
+
+[node name="Tile42" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -4, 0, 8)
+
+[node name="Tile43" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -4, 0, 10)
+
+[node name="Tile44" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2, 0, -10)
+
+[node name="Tile45" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2, 0, -8)
+
+[node name="Tile46" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2, 0, -6)
+
+[node name="Tile47" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2, 0, -4)
+
+[node name="Tile48" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2, 0, -2)
+
+[node name="Tile49" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="Tile50" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+
+[node name="Tile51" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2, 0, 4)
+
+[node name="Tile52" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2, 0, 6)
+
+[node name="Tile53" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2, 0, 8)
+
+[node name="Tile54" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2, 0, 10)
+
+[node name="Tile55" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="Tile56" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="Tile57" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+
+[node name="Tile58" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="Tile59" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="Tile60" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Tile61" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="Tile62" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="Tile63" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+
+[node name="Tile64" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+
+[node name="Tile65" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+
+[node name="Tile66" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 2, 0, -10)
+
+[node name="Tile67" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 2, 0, -8)
+
+[node name="Tile68" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 2, 0, -6)
+
+[node name="Tile69" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 2, 0, -4)
+
+[node name="Tile70" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 2, 0, -2)
+
+[node name="Tile71" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Tile72" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+
+[node name="Tile73" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 2, 0, 4)
+
+[node name="Tile74" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 2, 0, 6)
+
+[node name="Tile75" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 2, 0, 8)
+
+[node name="Tile76" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 2, 0, 10)
+
+[node name="Tile77" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 4, 0, -10)
+
+[node name="Tile78" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 4, 0, -8)
+
+[node name="Tile79" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 4, 0, -6)
+
+[node name="Tile80" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 4, 0, -4)
+
+[node name="Tile81" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 4, 0, -2)
+
+[node name="Tile82" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="Tile83" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 4, 0, 2)
+
+[node name="Tile84" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
+
+[node name="Tile85" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 4, 0, 6)
+
+[node name="Tile86" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 4, 0, 8)
+
+[node name="Tile87" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 4, 0, 10)
+
+[node name="Tile88" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 6, 0, -10)
+
+[node name="Tile89" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 6, 0, -8)
+
+[node name="Tile90" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 6, 0, -6)
+
+[node name="Tile91" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 6, 0, -4)
+
+[node name="Tile92" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 6, 0, -2)
+
+[node name="Tile93" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="Tile94" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 6, 0, 2)
+
+[node name="Tile95" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 6, 0, 4)
+
+[node name="Tile96" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 6, 0, 6)
+
+[node name="Tile97" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 6, 0, 8)
+
+[node name="Tile98" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 6, 0, 10)
+
+[node name="Tile99" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8, 0, -10)
+
+[node name="Tile100" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8, 0, -8)
+
+[node name="Tile101" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8, 0, -6)
+
+[node name="Tile102" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8, 0, -4)
+
+[node name="Tile103" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8, 0, -2)
+
+[node name="Tile104" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+
+[node name="Tile105" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8, 0, 2)
+
+[node name="Tile106" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8, 0, 4)
+
+[node name="Tile107" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8, 0, 6)
+
+[node name="Tile108" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8, 0, 8)
+
+[node name="Tile109" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8, 0, 10)
+
+[node name="Tile110" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 10, 0, -10)
+
+[node name="Tile111" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 10, 0, -8)
+
+[node name="Tile112" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 10, 0, -6)
+
+[node name="Tile113" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 10, 0, -4)
+
+[node name="Tile114" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 10, 0, -2)
+
+[node name="Tile115" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+
+[node name="Tile116" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 10, 0, 2)
+
+[node name="Tile117" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 10, 0, 4)
+
+[node name="Tile118" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 10, 0, 6)
+
+[node name="Tile119" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 10, 0, 8)
+
+[node name="Tile120" parent="Ground" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 10, 0, 10)
+
+[node name="LandingPad" parent="." instance=ExtResource("m2")]
+transform = Transform3D(2.4, 0, -0, 0, 0.1, 0, 0, 0, 2.4, 0, -0.04, 0)
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="BaseA" parent="Props" instance=ExtResource("m3")]
+transform = Transform3D(1.3, 0, -0, 0, 1.3, 0, 0, 0, 1.3, -5.8, 0, -6.6)
+
+[node name="BaseE" parent="Props" instance=ExtResource("m4")]
+transform = Transform3D(7.9602e-17, 0, -1.3, 0, 1.3, 0, 1.3, 0, 7.9602e-17, -3, 0, -7)
+
+[node name="Tower" parent="Props" instance=ExtResource("m5")]
+transform = Transform3D(1.2, 0, -0, 0, 1.2, 0, 0, 0, 1.2, 1.2, 0, -7.4)
+
+[node name="Turbine" parent="Props" instance=ExtResource("m7")]
+transform = Transform3D(1.31557, 0, 0.478828, 0, 1.4, 0, -0.478828, 0, 1.31557, 4.6, 0.6, -7)
+
+[node name="Lander" parent="Props" instance=ExtResource("m12")]
+transform = Transform3D(1.21244, 0, -0.7, 0, 1.4, 0, 0.7, 0, 1.21244, 7.2, 0, -4)
+
+[node name="Solar1" parent="Props" instance=ExtResource("m6")]
+transform = Transform3D(8.57253e-17, 0, -1.4, 0, 1.4, 0, 1.4, 0, 8.57253e-17, -7, 0, -2)
+
+[node name="Solar2" parent="Props" instance=ExtResource("m6")]
+transform = Transform3D(8.57253e-17, 0, -1.4, 0, 1.4, 0, 1.4, 0, 8.57253e-17, -7, 0, 0)
+
+[node name="Cargo" parent="Props" instance=ExtResource("m10")]
+transform = Transform3D(1.15911, 0, -0.310583, 0, 1.2, 0, 0.310583, 0, 1.15911, 6.6, 0, 1)
+
+[node name="RocksA" parent="Props" instance=ExtResource("m8")]
+transform = Transform3D(1.4, 0, -0, 0, 1.4, 0, 0, 0, 1.4, -6.8, 0, 3.4)
+
+[node name="RocksB" parent="Props" instance=ExtResource("m9")]
+transform = Transform3D(0.6, 0, -1.03923, 0, 1.2, 0, 1.03923, 0, 0.6, 7.4, 0, -1.4)
+
+[node name="LampW" parent="Props" instance=ExtResource("m11")]
+transform = Transform3D(1.2, 0, -0, 0, 1.2, 0, 0, 0, 1.2, -5.4, 0, -5.4)
+
+[node name="LampE" parent="Props" instance=ExtResource("m11")]
+transform = Transform3D(1.2, 0, -0, 0, 1.2, 0, 0, 0, 1.2, 5.4, 0, -5.4)
+
+[node name="Glow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+light_color = Color(0.8, 0.5, 1, 1)
+light_energy = 0.8
+omni_range = 9.0
+
+[node name="Markers" type="Node3D" parent="."]
+
 [node name="PitPin" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="Ring" type="MeshInstance3D" parent="PitPin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.56, 0)
 mesh = SubResource("R4")
+surface_material_override/0 = SubResource("R6")
+
+[node name="Crew" type="Node3D" parent="PitPin"]
+transform = Transform3D(0.75, 0, -0, 0, 0.75, 0, 0, 0, 0.75, 0, -0.6, 0)
+script = ExtResource("c1")
+
+[node name="PeerSlots" type="Node3D" parent="."]
+
+[node name="Slot1" type="Node3D" parent="PeerSlots"]
+transform = Transform3D(0.574533, 0, -0.482091, 0, 0.75, 0, 0.482091, 0, 0.574533, -3.2, 0, -2.6)
+script = ExtResource("c1")
+
+[node name="Slot2" type="Node3D" parent="PeerSlots"]
+transform = Transform3D(0.574533, 0, 0.482091, 0, 0.75, 0, -0.482091, 0, 0.574533, 3.2, 0, -2.6)
+script = ExtResource("c1")
+
+[node name="Slot3" type="Node3D" parent="PeerSlots"]
+transform = Transform3D(-0.256515, 0, -0.704769, 0, 0.75, 0, 0.704769, 0, -0.256515, -3.6, 0, 2)
+script = ExtResource("c1")
+
+[node name="Slot4" type="Node3D" parent="PeerSlots"]
+transform = Transform3D(-0.256515, 0, 0.704769, 0, 0.75, 0, -0.704769, 0, -0.256515, 3.6, 0, 2)
+script = ExtResource("c1")
+
+[node name="Chimes" type="Node" parent="."]
+
+[node name="Linked" type="AudioStreamPlayer" parent="Chimes"]
+stream = ExtResource("a1")
+volume_db = -10
+
+[node name="Left" type="AudioStreamPlayer" parent="Chimes"]
+stream = ExtResource("a2")
+volume_db = -10
+
+[node name="Spawned" type="AudioStreamPlayer" parent="Chimes"]
+stream = ExtResource("a3")
+volume_db = -12
+
+[node name="Struck" type="AudioStreamPlayer" parent="Chimes"]
+stream = ExtResource("a4")
+volume_db = -8
+
+[node name="Hud" type="CanvasLayer" parent="."]
+process_mode = 3
+
+[node name="Frame" type="Control" parent="Hud"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("t1")
+
+[node name="TopBand" type="PanelContainer" parent="Hud/Frame"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 1264.0
+offset_bottom = 104.0
+mouse_filter = 2
+
+[node name="VitalityBar" type="ProgressBar" parent="Hud/Frame"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 66.0
+offset_right = 420.0
+offset_bottom = 86.0
+max_value = 10.0
+value = 10.0
+show_percentage = false
+
+[node name="BarTag" type="Label" parent="Hud/Frame"]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 62.0
+offset_right = 640.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.8, 0.6, 0.95, 1)
+theme_override_font_sizes/font_size = 16
+text = "vitality"
+
+[node name="NoticeLine" type="Label" parent="Hud/Frame"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 580.0
+offset_right = 1140.0
+offset_bottom = 620.0
+pivot_offset = Vector2(500, 20)
+text = "Pit"
+horizontal_alignment = 1
+
+[node name="HurtFlash" type="ColorRect" parent="Hud/Frame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.9, 0.15, 0.25, 0)
+
+[node name="MadeWith" type="Label" parent="Hud/Frame"]
+layout_mode = 0
+offset_left = 880.0
+offset_top = 76
+offset_right = 1256.0
+offset_bottom = 96
+theme_override_colors/font_color = Color(0.8, 0.6, 0.95, 0.85)
+theme_override_font_sizes/font_size = 16
+text = "Made with Blazium"
+horizontal_alignment = 2
+
+[node name="PauseVeil" type="ColorRect" parent="Hud/Frame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.137, 0.11, 0.216, 0.72)
+script = ExtResource("v1")
+
+[node name="Paused" type="Label" parent="Hud/Frame/PauseVeil"]
+layout_mode = 0
+offset_top = 290.0
+offset_right = 1280.0
+offset_bottom = 370.0
+theme_override_font_sizes/font_size = 96
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="Resume" type="Label" parent="Hud/Frame/PauseVeil"]
+layout_mode = 0
+offset_top = 380.0
+offset_right = 1280.0
+offset_bottom = 420.0
+theme_override_colors/font_color = Color(0.8, 0.6, 0.95, 1)
+text = "Esc or Start to resume"
+horizontal_alignment = 1
+
+[node name="StatusLine" type="Label" parent="Hud"]
+offset_left = 40.0
+offset_top = 22.0
+offset_right = 1256.0
+offset_bottom = 60.0
+theme = ExtResource("t1")
+text = "LAN"

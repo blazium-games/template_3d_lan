@@ -52,7 +52,11 @@ func _presenter() -> Node:
 	var loop := Engine.get_main_loop()
 	if loop == null or not (loop is SceneTree):
 		return null
-	return loop.root.get_node_or_null("Opener")
+	var opener: Node = loop.root.get_node_or_null("Opener")
+	if opener != null:
+		return opener
+	# After host or join the pit (root node "Follow") owns the live rules.
+	return loop.current_scene
 
 func _live_rules() -> Object:
 	var node := _presenter()
