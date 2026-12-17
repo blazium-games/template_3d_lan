@@ -10,6 +10,8 @@ This is a starter, not a full game. The opener stays the main scene. The follow-
 - scenes/pit.tscn is the follow-on scene.
 - scripts/rules.gd holds the loop and the reject. Autowork tests this file. It does not need a window.
 - scripts/presenter.gd reads input and calls the rules. It looks up nodes in the scene.
+- scripts/follow.gd runs the pit: pin movement, the hit, and the network status line.
+- tools/capture/ holds the scripted demo used for docs/media and a two-window host and join check.
 - autoload/boot_guard.gd checks the input map, clamps volume to 0..1, and pauses on halt.
 - autoload/launch_events.gd sends session_start, boot_ok, first_input, session_end, and quit only after app_id and build_id are both set.
 - mcp/register.gd registers the game MCP tools.
@@ -35,7 +37,7 @@ http://127.0.0.1:6507/mcp
 
 This host only exposes tools from res://mcp/register.gd:
 
-- read_lan reads the live rules on /root/Opener. If the scene is not running, the tool returns scene_down.
+- read_lan reads the live rules on /root/Opener, or on the pit once you have hosted or joined. If no scene with rules is running, the tool returns scene_down.
 - reset_lan resets those live rules.
 - set_halt pauses through BootGuard. Pass halted, or omit it to toggle.
 - exercise_lan calls one rule function. Pass action and an args array. Actions: spawn_marker, note_spot, apply_hit, port_accepted, reset_link. Names that start with an underscore are rejected. This is not eval.
